@@ -3,12 +3,13 @@ package main
 import (
 	"context"
 	"fmt"
+	"path/filepath"
+	"time"
+
 	"github.com/injoyai/conv/cfg"
 	"github.com/injoyai/logs"
 	"github.com/injoyai/tdx"
 	"github.com/robfig/cron/v3"
-	"path/filepath"
-	"time"
 )
 
 var (
@@ -24,8 +25,8 @@ var (
 
 func init() {
 	logs.SetFormatter(logs.TimeFormatter)
-	logs.Info("版本:", "v0.2.13")
-	logs.Info("说明:", "升级tdx版本,可以获取京市数据")
+	logs.Info("版本:", "v0.2.14")
+	logs.Info("说明:", "增加每日数据的重试功能")
 	logs.Info("任务规则:", Spec)
 	logs.Info("立马执行:", Startup)
 	logs.Info("连接数量:", Clients)

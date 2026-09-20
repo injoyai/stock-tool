@@ -2,6 +2,10 @@ package main
 
 import (
 	"errors"
+	"os"
+	"path/filepath"
+	"time"
+
 	"github.com/injoyai/base/chans"
 	"github.com/injoyai/base/types"
 	"github.com/injoyai/goutil/g"
@@ -13,9 +17,6 @@ import (
 	"github.com/injoyai/logs"
 	"github.com/injoyai/tdx"
 	"github.com/injoyai/tdx/protocol"
-	"os"
-	"path/filepath"
-	"time"
 )
 
 func NewPullByDay(codes []string, coroutines int, export, upload string) *PullByDay {
@@ -140,7 +141,16 @@ func (this *PullByDay) pullCodes(code string, date time.Time, m *tdx.Manage) err
 func (this *PullByDay) pullCode(code string, date time.Time, suffix string, fn func(code string) (*protocol.KlineResp, error)) error {
 	start := times.IntegerDay(date)
 	end := start.AddDate(0, 0, 1).Add(-1)
-	resp, err := fn(code)
+	resp, err := func(code string) (resp *protocol.KlineResp, err error) {
+		for i := 0; i < 3; i++ {
+			resp, err = fn(code)
+			if err == nil {
+				return
+			}
+			<-time.After(time.Second * 3)
+		}
+		return
+	}(code)
 	if err != nil {
 		return err
 	}
