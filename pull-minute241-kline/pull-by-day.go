@@ -56,9 +56,21 @@ func PullByDay(m *tdx.Manage, date time.Time, codes []string, goroutines int, ex
 func pullCode(gb tdx.IGbbq, c *tdx.Client, code string, date time.Time, exportDir string) error {
 	start := times.IntegerDay(date)
 	end := start.AddDate(0, 0, 1).Add(-1)
-	resp, err := c.GetKlineMinute241Until(code, func(k *protocol.Kline) bool {
-		return k.Time.Before(start)
-	})
+	//resp, err := c.GetKlineMinute241Until(code, func(k *protocol.Kline) bool {
+	//	return k.Time.Before(start)
+	//})
+	resp, err := func() (resp *protocol.KlineResp, err error) {
+		for i := 0; i < 3; i++ {
+			resp, err = c.GetKlineMinute241Until(code, func(k *protocol.Kline) bool {
+				return k.Time.Before(start)
+			})
+			if err == nil {
+				return
+			}
+			<-time.After(time.Second * 3)
+		}
+		return
+	}()
 	if err != nil {
 		return err
 	}
