@@ -17,6 +17,7 @@ Thumbs.db
 *.dylib
 *.test
 *.out
+*.service
 bin/
 /pull-factor/pull-factor
 /pull-minute-kline/pull-minute-kline
