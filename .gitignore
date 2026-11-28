@@ -1,0 +1,31 @@
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# 编译产物
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin/
+/pull-factor/pull-factor
+/pull-minute-kline/pull-minute-kline
+/pull-minute241-kline/pull-stock-minute-kline
+/pull-trade/pull-stock-trade
+
+# 运行时数据、日志与临时文件
+data/
+logs/
+*.log
+*.tmp
+.env

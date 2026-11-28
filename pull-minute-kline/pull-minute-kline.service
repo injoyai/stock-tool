@@ -1,0 +1,16 @@
+[Unit]
+Description=pull-minute-kline daemon
+After=network.target
+
+[Service]
+PIDFile=/tmp/pull-minute-kline.pid
+User=root
+Group=root
+WorkingDirectory=/vol2/1000/server/pull-minute-kline
+ExecStart=/vol2/1000/server/pull-minute-kline/pull-minute-kline
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+
+
