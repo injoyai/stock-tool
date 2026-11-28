@@ -14,8 +14,8 @@ ENV TZ=Asia/Shanghai
 RUN apk add --no-cache tzdata
 
 # 添加应用可执行文件，并设置执行权限
-ADD ./pull-trade   $WORKDIR/pull-trade
-RUN chmod +x $WORKDIR/pull-trade
+ADD ./pull-stock-trade   $WORKDIR/pull-stock-trade
+RUN chmod +x $WORKDIR/pull-stock-trade
 
 # 添加I18N多语言文件、静态文件、配置文件、模板文件
 ADD config   $WORKDIR/config
@@ -24,4 +24,4 @@ ADD config   $WORKDIR/config
 #                                   START
 ###############################################################################
 WORKDIR $WORKDIR
-CMD $WORKDIR/pull-trade
+CMD $WORKDIR/pull-stock-trade

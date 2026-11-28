@@ -1,4 +1,4 @@
-name="pull-trade"
+name="pull-stock-trade"
 
 GOOS=linux GOARCH=amd64 go build -v -ldflags="-w -s" -o ./$name
 

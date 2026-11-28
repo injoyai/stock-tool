@@ -22,24 +22,6 @@ func FromTime(t time.Time) (date uint16, minute uint16) {
 	return (uint16(t.Year()-1990)*12+uint16(t.Month()-1))<<5 + uint16(t.Day()), uint16(t.Hour()*60 + t.Minute())
 }
 
-func getPublic(m *tdx.Manage, code string) (year int, month time.Month, err error) {
-	year = 1990
-	month = 12
-	err = m.Do(func(c *tdx.Client) error {
-		resp, err := c.GetKlineMonthAll(code)
-		if err != nil {
-			return err
-		}
-		if len(resp.List) > 0 {
-			year = resp.List[0].Time.Year()
-			month = resp.List[0].Time.Month()
-			return nil
-		}
-		return nil
-	})
-	return
-}
-
 func GetCodes(m *tdx.Manage, codes []string) []string {
 	if len(codes) == 0 {
 		return m.Codes.GetStocks()
